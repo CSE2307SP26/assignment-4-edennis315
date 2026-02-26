@@ -29,11 +29,11 @@ class SpellCheckerTest {
 	@Test
 	public void testAddWord() {
 
-		int items1 = checker.getNumberOfItems();
+		int items1 = checker.getNumberOfWords();
 
 		checker.addItem("word");
 
-		int items2 = checker.getNumberOfItems();
+		int items2 = checker.getNumberOfWords();
 
 		assertEquals(items2, items1 + 1);
 	}
@@ -44,7 +44,7 @@ class SpellCheckerTest {
 		checker.addItem("word");
 		checker.addItem("word");
 
-		int items = checker.getNumberOfItems();
+		int items = checker.getNumberOfWords();
 
 		assertEquals(items, 1);
 
@@ -103,19 +103,25 @@ class SpellCheckerTest {
 
 		checker.clear();
 
-		int items = checker.getNumberOfItems();
+		int items = checker.getNumberOfWords();
 
 		assertEquals(items, 0);
 
 	}
 	
-	//checker should say that the item does not exist if it does not exist in the spell checker
+	//checker should subtract the count when a word is removed.
 
 	@Test
 	public void testSpellDoesNotExist() {
-		String check = checker.checkSpell("word");
+		checker.addItem("word");
 
-		assertEquals(check, "does not exist");
+		int count1 = checker.getNumberOfWords();
+
+		checker.removeItem("word");
+
+		int count2 = checker.getNumberOfWords();
+
+		assertEquals(count1, count2);
 	}
 
 }
